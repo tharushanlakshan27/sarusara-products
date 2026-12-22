@@ -65,6 +65,13 @@ function App() {
       gsap.from('.hero-tree', { y: 65, opacity: 0, scale: .92, duration: 1.3, ease: 'power3.out', delay: .35 });
       gsap.to('.hero-tree', { y: 24, rotate: 1.5, ease: 'none', scrollTrigger: { trigger: heroRef.current, start: 'top top', end: 'bottom top', scrub: 1 } });
       gsap.to('.falling-coconut', { y: 170, rotate: 230, ease: 'none', scrollTrigger: { trigger: storyRef.current, start: 'top 75%', end: 'bottom top', scrub: 1 } });
+
+      gsap.fromTo('.journey-coconut', { y: -75, rotate: -28 }, { y: 65, rotate: 165, ease: 'none', scrollTrigger: { trigger: '.journey-section', start: 'top bottom', end: 'center center', scrub: 1 } });
+      gsap.fromTo('.coconut-half.left', { x: 0, rotate: 0 }, { x: -34, rotate: -18, ease: 'none', scrollTrigger: { trigger: '.water-scene', start: 'top 75%', end: 'center center', scrub: 1 } });
+      gsap.fromTo('.coconut-half.right', { x: 0, rotate: 0 }, { x: 34, rotate: 18, ease: 'none', scrollTrigger: { trigger: '.water-scene', start: 'top 75%', end: 'center center', scrub: 1 } });
+      gsap.fromTo('.water-stream', { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.water-scene', start: 'top 60%', end: 'center 45%', scrub: 1 } });
+      gsap.fromTo('.milk-stream', { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.milk-scene', start: 'top 65%', end: 'center 45%', scrub: 1 } });
+      gsap.fromTo('.pour-cup', { y: 24, opacity: .6 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.milk-scene', start: 'top 70%', end: 'center center', scrub: 1 } });
       gsap.utils.toArray('.reveal').forEach((el) => gsap.fromTo(el, { y: 45, opacity: 0 }, { y: 0, opacity: 1, duration: .85, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
       gsap.utils.toArray('.product-card').forEach((el, i) => gsap.fromTo(el, { y: 55, opacity: 0 }, { y: 0, opacity: 1, duration: .7, delay: (i % 2) * .12, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
     });
@@ -103,7 +110,50 @@ function App() {
         <div className="intro-bottom"><span>01</span><div></div><span>FROM NATURE, WITH PURPOSE</span></div>
       </section>
 
-      <section className="products-section" id="products">
+
+      <section className="journey-section" id="journey">
+        <div className="journey-heading reveal">
+          <span className="section-kicker">FOLLOW THE COCONUT</span>
+          <h2>From the tree<br/><em>to your table.</em></h2>
+          <p>One remarkable fruit, a world of natural goodness. Scroll through its journey.</p>
+        </div>
+        <div className="journey-scenes">
+          <article className="journey-scene fall-scene">
+            <div className="scene-top"><span>01 / HARVEST</span><span>THE BEGINNING</span></div>
+            <div className="fall-art">
+              <div className="mini-palm"><PalmTree/></div>
+              <div className="journey-coconut"><Coconut/></div>
+              <div className="ground-shadow"></div>
+            </div>
+            <div className="scene-copy"><span className="scene-icon"><TreePalm size={18}/></span><h3>Grown under<br/>the island sun.</h3><p>It all begins with the coconut palm — a familiar part of the Sri Lankan landscape.</p></div>
+          </article>
+          <article className="journey-scene water-scene">
+            <div className="scene-top"><span>02 / REFRESH</span><span>PURE & SIMPLE</span></div>
+            <div className="water-art">
+              <div className="open-coconut">
+                <div className="coconut-half left"><span className="coconut-flesh"/></div>
+                <div className="coconut-half right"><span className="coconut-flesh"/></div>
+              </div>
+              <div className="water-stream"></div>
+              <div className="water-glass"><span className="water-fill"></span></div>
+              <span className="water-drop drop-one"></span><span className="water-drop drop-two"></span>
+            </div>
+            <div className="scene-copy"><span className="scene-icon"><Droplets size={18}/></span><h3>A little taste<br/>of refreshment.</h3><p>Fresh coconut water is nature’s simple way to refresh and revive.</p></div>
+          </article>
+          <article className="journey-scene milk-scene">
+            <div className="scene-top"><span>03 / CREATE</span><span>CREAMY GOODNESS</span></div>
+            <div className="milk-art">
+              <div className="milk-coconut"><Coconut/></div>
+              <div className="milk-stream"></div>
+              <div className="pour-cup"><span className="cup-milk"></span><span className="cup-handle"></span></div>
+              <span className="milk-sparkle sparkle-one">✳</span><span className="milk-sparkle sparkle-two">✧</span>
+            </div>
+            <div className="scene-copy"><span className="scene-icon"><Package size={18}/></span><h3>Made for the<br/>things you love.</h3><p>From creamy coconut milk to useful everyday materials, the possibilities keep growing.</p></div>
+          </article>
+        </div>
+        <div className="journey-foot"><span>THE COCONUT HAS MANY STORIES TO TELL</span><a href="#products">Explore the collection <ArrowDown size={15}/></a></div>
+      </section>
+\n      <section className="products-section" id="products">
         <div className="section-heading reveal"><div><span className="section-kicker">THE SARUSARA COLLECTION</span><h2>Good things grow<br/><em>from one tree.</em></h2></div><p>Explore our range of coconut products — natural essentials, useful materials and simple goodness for everyday life.</p></div>
         <div className="product-grid">
           {products.map((p) => <article className={'product-card '+p.tone} key={p.no}>
