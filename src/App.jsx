@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Leaf, Menu, X, TreePalm, Droplets, Recycle, Package, Mail, Phone, MapPin, Instagram, Facebook } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Leaf, Menu, X, TreePalm, Droplets, Recycle, Package, Mail, Phone, MapPin, Instagram, Facebook, MessageCircle } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -78,13 +78,27 @@ function App() {
     return () => ctx.revert();
   }, []);
 
-  const submit = (e) => { e.preventDefault(); setSent(true); };
+  const submit = (e) => {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const message = [
+      'Hello SARUSARA PRODUCTS,',
+      '',
+      'I would like to make an enquiry.',
+      'Name: ' + form.get('name'),
+      'Email: ' + form.get('email'),
+      'Interested in: ' + (form.get('interest') || 'General enquiry'),
+      'Message: ' + form.get('message')
+    ].join('\n');
+    window.open('https://wa.me/94771234567?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+    setSent(true);
+  };
 
   return <div className="site-shell">
     <Header/>
     <main>
       <section className="hero" id="home" ref={heroRef}>
-        <div className="hero-sun"></div><div className="hero-grain"></div>
+        <div className="hero-photo"></div><div className="hero-sun"></div><div className="hero-grain"></div>
         <div className="hero-copy">
           <span className="eyebrow"><span className="eyebrow-line"></span> ROOTED IN NATURE · MADE FOR LIFE</span>
           <h1>Nature,<br/><em>in every</em><br/>form.</h1>
@@ -180,20 +194,20 @@ function App() {
 
       <section className="contact-section" id="contact">
         <div className="contact-left reveal"><span className="section-kicker">LET’S START SOMETHING NATURAL</span><h2>Looking for<br/><em>coconut goodness?</em></h2><p>Tell us what you need. We’d love to hear from you and help you find the right products.</p>
-          <div className="contact-details"><a href="tel:+94771234567"><Phone size={17}/> +94 77 123 4567 <small>Sample number — replace before launch</small></a><a href="mailto:hello@sarusaraproducts.lk"><Mail size={17}/> hello@sarusaraproducts.lk</a><span><MapPin size={17}/> Sri Lanka</span></div>
+          <div className="contact-details"><a href="tel:+94771234567"><Phone size={17}/> +94 77 123 4567 <small>Demo contact — update with the company number</small></a><a href="mailto:hello@sarusaraproducts.lk"><Mail size={17}/> hello@sarusaraproducts.lk</a><span><MapPin size={17}/> Sri Lanka</span></div>
         </div>
         <form className="contact-form reveal" onSubmit={submit}>
-          {sent ? <div className="success-message"><span>✓</span><h3>Thank you for reaching out.</h3><p>Your message is ready to be connected to our enquiry service. This demo form does not send data yet.</p><button type="button" className="text-link" onClick={() => setSent(false)}>Send another enquiry</button></div> : <>
+          {sent ? <div className="success-message"><span>✓</span><h3>Thank you for reaching out.</h3><p>WhatsApp should open with your enquiry details. If it did not, please use the WhatsApp chat button.</p><button type="button" className="text-link" onClick={() => setSent(false)}>Send another enquiry</button></div> : <>
             <label>Your name<input required name="name" placeholder="How should we call you?"/></label>
             <label>Email address<input required type="email" name="email" placeholder="you@example.com"/></label>
             <label>What are you interested in?<select name="interest" defaultValue=""><option value="" disabled>Select a product category</option><option>Fresh coconuts</option><option>Coconut milk</option><option>Coconut shells</option><option>Husks & coir</option><option>Brooms</option><option>Other / bulk enquiry</option></select></label>
             <label>Your message<textarea required name="message" rows="3" placeholder="Tell us a little about what you need..."/></label>
-            <button className="button button-dark submit-button" type="submit">Send an enquiry <ArrowUpRight size={17}/></button>
+            <button className="button button-dark submit-button" type="submit">Send enquiry via WhatsApp <MessageCircle size={17}/></button>
           </>}
         </form>
       </section>
     </main>
-    <footer className="footer"><a className="brand footer-brand" href="#home"><span className="brand-mark"><TreePalm size={22}/></span><span>SARUSARA<small>PRODUCTS</small></span></a><span className="footer-line">NATURE, IN EVERY FORM.</span><div className="socials"><a href="#contact" aria-label="Instagram"><Instagram size={17}/></a><a href="#contact" aria-label="Facebook"><Facebook size={17}/></a></div><small>© {new Date().getFullYear()} Sarusara Products. All rights reserved.</small></footer>
+    <a className="whatsapp-float" href="https://wa.me/94771234567?text=Hello%20Sarusara%20Products%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noreferrer" aria-label="Chat with Sarusara Products on WhatsApp"><MessageCircle size={22}/><span>Chat with us</span></a>\n    <footer className="footer"><a className="brand footer-brand" href="#home"><span className="brand-mark"><TreePalm size={22}/></span><span>SARUSARA<small>PRODUCTS</small></span></a><span className="footer-line">NATURE, IN EVERY FORM.</span><div className="socials"><a href="#contact" aria-label="Instagram"><Instagram size={17}/></a><a href="#contact" aria-label="Facebook"><Facebook size={17}/></a></div><small>© {new Date().getFullYear()} Sarusara Products. All rights reserved.</small></footer>
   </div>;
 }
 
