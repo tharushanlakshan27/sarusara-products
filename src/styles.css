@@ -44,3 +44,41 @@
 .journey-foot a{display:flex;align-items:center;gap:8px;color:#35543c;font-size:10px;letter-spacing:0;font-weight:700}
 @media(max-width:760px){.journey-section{padding:80px 7% 65px}.journey-heading{display:block;margin:0 0 35px}.journey-heading h2{margin-top:20px}.journey-heading>p{margin-top:20px}.journey-scenes{grid-template-columns:1fr;gap:14px}.journey-scene{display:grid;grid-template-columns:1fr 1fr;column-gap:15px;align-items:center;padding:15px}.scene-top{grid-column:1/-1}.fall-art,.water-art,.milk-art{height:205px;margin:0}.mini-palm{height:210px;width:150px;top:-20px}.journey-coconut{width:62px;top:50px;left:calc(50% - 30px)}.open-coconut{transform:translateX(-50%) scale(.8);top:10px}.water-stream{top:90px;height:73px}.water-glass{transform:translateX(-50%) scale(.8);bottom:2px}.milk-coconut{top:5px;width:60px;left:calc(50% - 30px)}.milk-stream{top:72px;height:82px}.pour-cup{transform:translateX(-50%) scale(.85);bottom:0}.scene-copy{border-top:0;border-left:1px solid #c8d3c3;padding:10px 0 10px 15px}.scene-copy h3{font-size:22px}.journey-foot{gap:15px;line-height:1.6}.journey-foot span{max-width:150px}}
 @media(prefers-reduced-motion:reduce){.journey-coconut,.coconut-half,.water-stream,.milk-stream{transform:none!important}}
+
+/* Version 3 — richer tropical art direction and enquiry flow */
+.hero{isolation:isolate;background:linear-gradient(110deg,#e6eddd 0%,#dce8d7 53%,#c8d9c6 100%)}
+.hero-photo{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(231,239,220,.96) 0%,rgba(231,239,220,.88) 42%,rgba(220,232,214,.44) 100%),url('https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=2200&q=88') center 48%/cover no-repeat;opacity:.78}
+.hero-sun{background:radial-gradient(circle,#f1d7a2 0%,#e8d4a9 58%,transparent 70%);opacity:.7;mix-blend-mode:multiply}
+.hero-tree{filter:drop-shadow(15px 20px 12px #263f2b30);animation:palmSway 7s ease-in-out infinite alternate;transform-origin:50% 36%}
+@keyframes palmSway{from{rotate:-1deg}to{rotate:1.2deg}}
+.hero-art:after{content:"";position:absolute;bottom:7%;left:13%;right:9%;height:35px;background:radial-gradient(ellipse,#36563a30,transparent 70%);filter:blur(10px)}
+.hero-stamp{backdrop-filter:blur(5px);background:#e9efdc55}
+.product-image{background:#d7e1d2}
+.product-image img{transition:transform .85s cubic-bezier(.2,.7,.2,1),filter .5s}
+.product-card:hover .product-image img{transform:scale(1.075);filter:saturate(.98)}
+.product-card:nth-child(1) .product-image img{object-position:center}
+.product-card:nth-child(2) .product-image img{object-position:center}
+.product-card:nth-child(3) .product-image img{object-position:center}
+.product-card:nth-child(4) .product-image img{object-position:center}
+.product-card:nth-child(5) .product-image img{object-position:center}
+.journey-scene{box-shadow:0 18px 45px #28472b0a;transition:transform .35s,box-shadow .35s}
+.journey-scene:hover{transform:translateY(-5px);box-shadow:0 24px 55px #28472b16}
+.journey-coconut{animation:coconutBob 2.8s ease-in-out infinite alternate}
+@keyframes coconutBob{from{margin-top:-4px}to{margin-top:7px}}
+.water-stream,.milk-stream{border-radius:45% 55% 50% 50%;filter:drop-shadow(0 3px 4px #6a8f7a25)}
+.water-fill{animation:waterRise 3.2s ease-in-out infinite alternate}
+@keyframes waterRise{from{height:35%}to{height:58%}}
+.cup-milk{animation:milkRise 3.8s ease-in-out infinite alternate}
+@keyframes milkRise{from{height:45%}to{height:67%}}
+.water-drop{animation:dropPulse 1.7s ease-in-out infinite alternate}
+.drop-two{animation-delay:.6s}
+@keyframes dropPulse{from{translate:0 -3px;opacity:.45}to{translate:0 7px;opacity:1}}
+.mini-palm svg{filter:drop-shadow(5px 8px 6px #274a2a22)}
+.contact-form{border:1px solid #e2e5d8}
+.contact-form .submit-button{gap:12px}
+.whatsapp-float{position:fixed;z-index:30;right:25px;bottom:24px;display:flex;align-items:center;gap:10px;padding:13px 17px;border-radius:40px;background:#236b48;color:white;box-shadow:0 8px 28px #173d2e38;font-size:11px;font-weight:700;transition:transform .2s,background .2s}
+.whatsapp-float:hover{transform:translateY(-4px);background:#18583a}
+.whatsapp-float svg{flex-shrink:0}
+.footer{padding-bottom:42px}
+@media(max-width:650px){.hero-photo{background:linear-gradient(180deg,rgba(231,239,220,.96) 0%,rgba(231,239,220,.76) 48%,rgba(220,232,214,.32) 100%),url('https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1100&q=85') center/cover no-repeat}.hero-tree{animation-duration:9s}.whatsapp-float{right:14px;bottom:14px;padding:12px 14px}.whatsapp-float span{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-tree,.journey-coconut,.water-fill,.cup-milk,.water-drop{animation:none!important}.journey-scene,.product-image img{transition:none!important}}
